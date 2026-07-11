@@ -1,18 +1,101 @@
-# chat_bot_ai
+# 🤖 AI Chat Bot (ai-bot)
 
-A new Flutter project.
+تطبيق محادثة ذكي ومتقدم مبني باستخدام إطار العمل **Flutter** ومُدعّم بالذكاء الاصطناعي من خلال **Gemini API**. تم تصميم التطبيق ليعمل كـ **مساعد سيرة ذاتية تفاعلي** للمهندس **ياسين حسين قاسم سعيد** (مهندس تطبيقات هاتف متكامل ورائد تقني)، حيث يجيب البوت على استفسارات المستخدمين حول مهاراته، خبراته، ومؤهلاته بشكل احترافي وودود.
 
-## Getting Started
+---
 
-This project is a starting point for a Flutter application.
+## ✨ المميزات الرئيسية (Features)
 
-A few resources to get you started if this is your first Flutter project:
+*   💬 **محادثات ذكية وتفاعلية:** مدعومة بنموذج `gemini-3.5-flash` مع توجيه مخصص (System Instruction) يمثل السيرة الذاتية للمهندس ياسين حسين.
+*   🔄 **ميزة الرد بنمط WhatsApp:** إمكانية الاقتباس والرد المباشر على رسائل محددة داخل المحادثة.
+*   💾 **حفظ سجل المحادثات محلياً:** استخدام قاعدة بيانات **Hive** السريعة لحفظ الجلسات والرسائل واسترجاعها عند فتح التطبيق.
+*   🌐 **دعم اللغات (الترجمة):** دعم كامل للغتين **العربية** و**الإنجليزية** باستخدام مكتبة `easy_localization`.
+*   🎨 **دعم ثيمات النظام (Light/Dark Mode):** واجهة مستخدم متناسقة وجميلة تتغير تلقائياً حسب إعدادات نظام المستخدم.
+*   📝 **تنسيق Markdown الغني:** عرض النصوص المنسقة، القوائم، الروابط، والجداول داخل فقاعات الدردشة بجمالية عالية باستخدام `flutter_markdown_plus`.
+*   💻 **مستعرض أكواد برمجية ذكي:** بناء مخصص لعرض كود البرمجة بتنسيق ملون ومنظم داخل المحادثة عبر `code_block_builder`.
+*   🔒 **حماية مفتاح الـ API:** فصل مفتاح الـ API في ملف محلي وتجاهله في Git لضمان عدم تسريبه على مستودعات الأكواد (GitHub).
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+---
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-# ai-bot
+## 🏗️ البنية البرمجية والتصميم (Architecture)
+
+يتبع المشروع نمط **MVVM (Model-View-ViewModel)** مع استخدام **Cubit (من مكتبة Bloc)** لإدارة حالة التطبيق بشكل مستقل ونظيف:
+
+*   **Model:** نماذج البيانات المهيكلة مثل `ChatRequestModel`, `ChatResponseModel` و `ChatSessionModel`.
+*   **View:** واجهات المستخدم والويدجت التفاعلية المبنية بشكل تفاعلي ومرن (`ChatView` و `ChatMessageBubble`).
+*   **ViewModel (Cubit):** الـ `ChatCubit` الذي ينظم منطق الأعمال ويقوم بالتحديث الفوري لواجهات المستخدم بناءً على الحالة (`ChatState`).
+*   **Repository Pattern:** فصل منطق جلب البيانات من API أو قاعدة البيانات المحلية عن الكود الأساسي عبر المستودعات (`ChatRepository` و `ChatHistoryRepository`).
+
+---
+
+## 📁 الهيكل التنظيمي للمشروع (Project Structure)
+
+```text
+lib/
+│
+├── constance/
+│   ├── constance.dart          # الثوابت العامة وإعدادات النموذج وتوجيهات النظام
+│   └── api_keys.dart           # (ملف اختياري محلي للـ API keys)
+│
+├── feature/
+│   └── chat/                   # ميزة الدردشة الرئيسية
+│       ├── data/
+│       │   ├── models/         # نماذج الطلبات والردود وجلسات الدردشة
+│       │   └── repositories/   # مستودعات جلب الردود وحفظ السجل محلياً
+│       ├── logic/
+│       │   ├── chat_cubit.dart # إدارة حالات الدردشة والردود والسجل
+│       │   └── chat_state.dart # الحالات المختلفة للدردشة (Loading, Success, Error...)
+│       └── presentation/
+│           ├── views/          # واجهة الدردشة الرئيسية (ChatView)
+│           └── widgets/        # الويدجت المخصصة (فقاعة الرسالة، حقل الإدخال، مستعرض الكود)
+│
+└── services/
+    └── api_client.dart         # عميل شبكة مخصص (HTTP Client) باستخدام Dio مع تسجيل العمليات
+```
+
+---
+
+## 🛠️ الإعداد والتثبيت (Setup & Installation)
+
+لشغيل المشروع محلياً، يرجى اتباع الخطوات التالية:
+
+### 1. تثبيت الاعتمادات
+قم بتشغيل الأمر التالي في تيرمنال المشروع لجلب المكاتب اللازمة:
+```bash
+flutter pub get
+```
+
+### 2. إعداد مفتاح الـ API المحمي
+تمت حماية مفتاح الـ API من الرفع لـ GitHub عبر قراءته من بيئة التشغيل. قم بتهيئة ملف الإعدادات الخاص بك:
+1. انسخ ملف `config.json.example` وقم بتسميته بـ `config.json` في المجلد الرئيسي للمشروع.
+2. افتح ملف `config.json` وضع مفتاح الـ Gemini API الخاص بك فيه:
+   ```json
+   {
+     "GEMINI_API_KEY": "ضع_مفتاح_الـ_API_الخاص_بك_هنا"
+   }
+   ```
+*(تمت إضافة `config.json` لملف `.gitignore` لضمان عدم رفعه أبداً).*
+
+---
+
+## 🚀 تشغيل التطبيق (Running the App)
+
+### أ) عبر التيرمنال (Terminal)
+لتشغيل التطبيق مع تمرير ملف الإعدادات البرمجية، استخدم الأمر التالي:
+```bash
+flutter run --dart-define-from-file=config.json
+```
+
+### ب) عبر VS Code
+تم إعداد ملف تشغيل مسبق في المجلد `.vscode/launch.json`. يمكنك تشغيل التطبيق بالضغط على زر **F5** أو الانتقال إلى قائمة **Run and Debug** واختيار التهيئة **chat_bot_ai**.
+
+---
+
+## 📦 المكتبات والتقنيات المستخدمة (Dependencies)
+
+*   **flutter_bloc & bloc:** لإدارة حالة التطبيق وحركة البيانات.
+*   **dio:** لإرسال واستقبال طلبات الـ HTTP والتواصل مع Gemini API.
+*   **hive_ce & hive_ce_flutter:** لتخزين الجلسات والرسائل محلياً وبشكل فائق السرعة.
+*   **easy_localization:** لدعم اللغات والترجمة الفورية للواجهات.
+*   **flutter_markdown_plus & markdown:** لعرض النصوص المنسقة والأكواد البرمجية بكفاءة.
+*   **equatable:** لتسهيل مقارنة الكائنات ونماذج البيانات.
